@@ -1,7 +1,7 @@
 (function () {
     if (window.LoverBookAssets) return;
-    var LB_VERSION = '2026.12.30.8';
-    var BUNDLE_VER = '2026123008';
+    var LB_VERSION = '2026.12.31.1';
+    var BUNDLE_VER = '2026123101';
     var AVATAR_POOL = 200;
     var API_BASE = 'https://api.loverbook.org';
     var PROVIDERS = [
