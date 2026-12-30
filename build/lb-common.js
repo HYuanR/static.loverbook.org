@@ -1,7 +1,7 @@
 (function () {
     if (window.LoverBookAssets) return;
-    var LB_VERSION = '2026.12.30.4';
-    var BUNDLE_VER = '2026123004';
+    var LB_VERSION = '2026.12.30.5';
+    var BUNDLE_VER = '2026123005';
     var AVATAR_POOL = 200;
     var API_BASE = 'https://api.loverbook.org';
     var PROVIDERS = [
@@ -301,7 +301,7 @@
         .then(function (j) {
           if (!j || j.code !== 0 || !j.data || !j.data.url) throw new Error('no bing');
           drawerState.bing = j.data;
-          hero.style.backgroundImage = 'url("' + j.data.url + '")';
+          hero.style.backgroundImage = 'url("' + (j.data.thumb || j.data.url) + '")';
           var cap = $('#lb-drawer-caption');
           if (cap) cap.textContent = (j.data.copyright || '').split(' (')[0];
           hero.classList.add('ready');
@@ -602,35 +602,42 @@
     setTimeout(dismissLoader, 1500);
 
     var started = false;
+    var appCssEl = null;
+    function placeAppCss() {
+      var p = '/build/lb-app.css?v=' + BUNDLE_VER;
+      if (!appCssEl) {
+        appCssEl = document.createElement('link');
+        appCssEl.rel = 'stylesheet';
+        appCssEl.href = 'https://static.loverbook.org' + p;
+        appCssEl.onerror = function () {
+          if (appCssEl.href.indexOf('static2.loverbook.org') < 0) appCssEl.href = 'https://static2.loverbook.org' + p;
+        };
+      }
+      // 始终插在 #lb-theme 之前、UIkit CSS 之后，保证自定义样式优先级
+      insertBeforeTheme(appCssEl);
+    }
     function startAssets(winner) {
       if (started) return;
       started = true;
       state.winner = winner;
       cacheSet(winner.id);
+      placeAppCss();
+      loadFonts(winner.self ? winner : null);
+      var pageNode = $('#lb-page-script');
+      var pageName = pageNode && pageNode.getAttribute('data-lb-page');
+      if (pageName) loadPageScript(pageName, function () { runPage(pageName); });
+      else runPage('');
       loadAsset(winner, winner.css, 'css', 0).then(function (used) {
-        var p = '/build/lb-app.css?v=' + BUNDLE_VER;
-        return loadOne({ id: 'static', base: 'https://static.loverbook.org' }, p, 'css')
-          .catch(function () { return loadOne({ id: 'static2', base: 'https://static2.loverbook.org' }, p, 'css'); })
-          .catch(function () { return null; })
-          .then(function () { loadFonts(used); return used; });
-      }).then(function (used) {
-        return loadAsset(used, used.js[0], 'js', 0)
-          .then(function (usedJs) {
-            finish();
-            setIcons(usedJs.self ? usedJs : (PROVIDERS.filter(function (p) { return p.self; })[0]));
-            var pageNode = $('#lb-page-script');
-            var pageName = pageNode && pageNode.getAttribute('data-lb-page');
-            if (pageName) loadPageScript(pageName, function () { runPage(pageName); });
-            else runPage('');
-            return loadAsset(usedJs, usedJs.js[1], 'js', 0);
-          });
+        placeAppCss();
+        return loadAsset(used, used.js[0], 'js', 0).then(function (usedJs) {
+          finish();
+          setIcons(usedJs.self ? usedJs : (PROVIDERS.filter(function (p) { return p.self; })[0]));
+          return loadAsset(usedJs, usedJs.js[1], 'js', 0);
+        });
       }).catch(function () {
         loadFonts(null);
         finish();
         setIcons(PROVIDERS[0]);
-        var pageNode = $('#lb-page-script');
-        var pageName = pageNode && pageNode.getAttribute('data-lb-page');
-        if (pageName) loadPageScript(pageName, function () { runPage(pageName); });
       });
     }
     function boot() {
