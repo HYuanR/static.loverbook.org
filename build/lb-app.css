@@ -117,6 +117,12 @@ transition: opacity .25s ease, transform .25s ease;
 box-shadow: 0 8px 24px rgba(0,0,0,.16); white-space: nowrap;
 }
 .lb-update-tip.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+.lb-brand { display: inline-flex; align-items: center; gap: 8px; }
+.lb-brand-logo {
+width: 30px; height: 30px; flex: none; object-fit: contain;
+max-width: none; vertical-align: middle;
+}
+.lb-brand .lb-brand-text { letter-spacing: .14em; }
 :root {
 --lb-bg: #ffffff;
 --lb-soft: #f7f8fa;
