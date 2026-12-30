@@ -1,1 +1,22 @@
-{"name":"LoverBook Static Assets","version":"2026-12-30-v1","files":["uikit/uikit.min.css","uikit/uikit.min.js","uikit/uikit-icons.min.js","icons/tabbar-home.svg","icons/tabbar-discover.svg","icons/tabbar-publish.svg","icons/tabbar-favorites.svg","icons/tabbar-mine.svg","ping.txt","version.txt"]}
+{
+  "name": "LoverBook Static Assets",
+  "version": "2026-12-30-v2",
+  "files": [
+    "icons/tabbar-discover-2x.webp",
+    "icons/tabbar-discover.webp",
+    "icons/tabbar-favorites-2x.webp",
+    "icons/tabbar-favorites.webp",
+    "icons/tabbar-home-2x.webp",
+    "icons/tabbar-home.webp",
+    "icons/tabbar-mine-2x.webp",
+    "icons/tabbar-mine.webp",
+    "icons/tabbar-publish-2x.webp",
+    "icons/tabbar-publish.webp",
+    "manifest.json",
+    "ping.txt",
+    "uikit/uikit-icons.min.js",
+    "uikit/uikit.min.css",
+    "uikit/uikit.min.js",
+    "version.txt"
+  ]
+}
