@@ -188,11 +188,10 @@ a, .lb-card-title a, .lb-sec-more, .lb-list a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
 .lb-loader-ring, .lb-loader-book, .lb-loader-bar i, .lb-loader-dots b { animation: none; }
 }
-html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; background: var(--lb-soft); color: var(--lb-text); }
+html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: clip; background: var(--lb-soft); color: var(--lb-text); }
 body {
 font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 -webkit-font-smoothing: antialiased;
-overscroll-behavior-y: none;
 }
 @keyframes lbRise {
 from { opacity: 0; transform: translateY(16px); }
@@ -223,7 +222,7 @@ a { color: inherit; text-decoration: none; }
 .lb-app {
 position: relative; width: 100%; max-width: var(--lb-max);
 min-height: 100vh; margin: 0 auto; background: var(--lb-bg);
-overflow-x: hidden;
+overflow-x: clip;
 box-shadow: 0 0 40px rgba(27,31,39,.06);
 }
 .lb-topbar {
@@ -476,7 +475,7 @@ box-shadow: 0 8px 24px rgba(0,0,0,.16); white-space: nowrap;
 .lb-update-tip.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
 .lb-offcanvas .uk-offcanvas-bar.lb-drawer-v3 {
 width: min(86vw, 312px); padding: 0; background: #fff; color: #1d222b;
-overflow-y: auto; overflow-x: hidden;
+overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
 }
 .lb-drawer-v3 .uk-offcanvas-close {
 position: absolute; top: 12px; right: 12px; z-index: 4;
@@ -615,11 +614,10 @@ a, .lb-card-title a, .lb-sec-more, .lb-list a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
 .lb-loader-ring, .lb-loader-book, .lb-loader-bar i, .lb-loader-dots b { animation: none; }
 }
-html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; background: var(--lb-soft); color: var(--lb-text); }
+html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: clip; background: var(--lb-soft); color: var(--lb-text); }
 body {
 font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 -webkit-font-smoothing: antialiased;
-overscroll-behavior-y: none;
 }
 @keyframes lbRise {
 from { opacity: 0; transform: translateY(16px); }
@@ -650,7 +648,7 @@ a { color: inherit; text-decoration: none; }
 .lb-app {
 position: relative; width: 100%; max-width: var(--lb-max);
 min-height: 100vh; margin: 0 auto; background: var(--lb-bg);
-overflow-x: hidden;
+overflow-x: clip;
 box-shadow: 0 0 40px rgba(27,31,39,.06);
 }
 .lb-topbar {
