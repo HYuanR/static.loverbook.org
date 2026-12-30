@@ -1,0 +1,16 @@
+{
+  "count": 1000,
+  "source": "DiceBear 9.x public avatar API (CC0-style illustrated avatars)",
+  "styles": [
+    "avataaars",
+    "notionists",
+    "lorelei",
+    "micah",
+    "adventurer",
+    "open-peeps"
+  ],
+  "format": "webp",
+  "size": "256x256",
+  "path": "/avatars/{0001..1000}.webp",
+  "updated": "2026-12-30T06:15:33Z"
+}

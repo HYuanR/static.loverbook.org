@@ -1,0 +1,10 @@
+{
+  "families": [
+    "Inter",
+    "Noto Sans SC"
+  ],
+  "source": "Google Fonts CSS2 API (variable weights 400..700)",
+  "files": 108,
+  "css": "/fonts/fonts.css",
+  "updated": "2026-12-30T06:14:00Z"
+}
