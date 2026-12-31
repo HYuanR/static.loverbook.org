@@ -156,13 +156,13 @@ window.LB_PAGES['account'] = function () {
       try { localUsers = JSON.parse(localStorage.getItem('lb_users_local') || '{}'); } catch (er) {}
       var key = identifier.toLowerCase();
       if (state.mode === 'register') {
-        localUsers[key] = { password: password, nickname: nickname || identifier, id: 'LB-' + Math.floor(100000 + Math.random() * 900000), points: 0, color: COLORS[0], avatar_id: Math.floor(Math.random() * 200) + 1 };
+        localUsers[key] = { password: password, nickname: nickname || identifier, id: 'LB-' + Math.floor(100000 + Math.random() * 900000), points: 0, color: COLORS[0], avatar_id: Math.floor(Math.random() * 1000) + 1 };
       }
       var rec = localUsers[key];
       if (!rec) { toast('账号不存在，请先注册'); btn.disabled = false; return; }
       if (rec.password !== password) { toast('密码不正确'); btn.disabled = false; return; }
       state.user = { id: rec.id, username: identifier, nickname: rec.nickname, bio: rec.bio || window.LoverBookI18n.t('爱好读书者与探索者'),
-        points: rec.points || 0, color: rec.color || COLORS[0], avatar_id: rec.avatar_id || (Math.floor(Math.random() * 200) + 1), mode: 'local', lastLogin: '刚刚' };
+        points: rec.points || 0, color: rec.color || COLORS[0], avatar_id: rec.avatar_id || (Math.floor(Math.random() * 1000) + 1), mode: 'local', lastLogin: '刚刚' };
       state.token = '';
       localStorage.setItem('lb_users_local', JSON.stringify(localUsers));
       toast('已进入本地演示模式');
@@ -195,7 +195,6 @@ window.LB_PAGES['account'] = function () {
     state.user.color = COLORS[Number(dot.getAttribute('data-color'))];
     persist(); renderColors();
     $('#acc-avatar').style.background = state.user.color;
-    if (window.LoverBookAvatar) window.LoverBookAvatar.paint($('#acc-avatar'), state.user, 'L');
     if (window.LoverBookAvatar) window.LoverBookAvatar.paint($('#acc-avatar'), state.user, 'L');
   });
   $('#pwd-form').addEventListener('submit', async function (e) {

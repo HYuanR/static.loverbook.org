@@ -1,7 +1,7 @@
 (function () {
     if (window.LoverBookAssets) return;
     var LB_VERSION = '2026.12.31.1';
-    var BUNDLE_VER = '2026123101';
+    var BUNDLE_VER = '2026123102';
     var AVATAR_POOL = 200;
     var API_BASE = 'https://api.loverbook.org';
     var PROVIDERS = [
@@ -502,12 +502,26 @@
       $$('[data-lb-sync-time]').forEach(function (el) {
         el.textContent = (data.server_time || '').slice(11, 19) || '刚刚';
       });
-      var tip = $('#lb-update-tip');
-      if (tip) tip.classList.toggle('show', Boolean(data.update_available));
+      if (data.update_available && data.latest_version) autoUpgrade(data.latest_version);
       var changed = data.digest && data.digest !== syncState.digest;
       syncState.digest = data.digest || '';
       try { localStorage.setItem('lb_sync', JSON.stringify(data)); } catch (e) {}
       window.dispatchEvent(new CustomEvent('lb:sync', { detail: { data: data, changed: changed } }));
+    }
+
+    function autoUpgrade(latest) {
+      try {
+        var mark = null;
+        try { mark = JSON.parse(sessionStorage.getItem('lb_auto_upgrade') || 'null'); } catch (e) {}
+        if (mark && mark.v === latest) return;
+        try { sessionStorage.setItem('lb_auto_upgrade', JSON.stringify({ v: latest, t: Date.now() })); } catch (e) {}
+        try {
+          localStorage.removeItem('lb_cdn_best');
+          localStorage.removeItem('lb_sync');
+          if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
+        } catch (err) {}
+        location.reload();
+      } catch (e) {}
     }
     function pollOnce() {
       if (syncState.inFlight || document.hidden) return Promise.resolve();
@@ -529,14 +543,10 @@
     function startSync() {
       if (syncState.running) return;
       syncState.running = true;
+      var legacyTip = $('#lb-update-tip');
+      if (legacyTip && legacyTip.parentNode) legacyTip.parentNode.removeChild(legacyTip);
       pollOnce().finally(scheduleNext);
       document.addEventListener('visibilitychange', function () { if (!document.hidden) pollOnce(); });
-      document.addEventListener('click', function (e) {
-        var upd = e.target.closest('#lb-update-tip');
-        if (!upd) return;
-        try { localStorage.removeItem('lb_cdn_best'); caches && caches.keys && caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }); } catch (err) {}
-        location.reload(true);
-      });
     }
 
 
